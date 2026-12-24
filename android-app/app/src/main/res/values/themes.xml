@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema de plataforma SIEMPRE claro: la app no sigue el modo oscuro del
+         sistema, para que el adulto mayor no vea la pantalla invertirse de
+         golpe. El color real lo aplica el tema Compose (ui/theme). -->
+    <style name="Theme.MiRecordatorio" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/mi_bg</item>
+        <item name="android:colorAccent">@color/mi_primary</item>
+        <item name="android:navigationBarColor">@color/mi_bg</item>
+        <item name="android:statusBarColor">@color/mi_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mi Recordatorio</string>
+
+    <string name="channel_reminders_name">Recordatorios importantes</string>
+    <string name="channel_reminders_description">Avisos a la hora exacta, con voz en español.</string>
+
+    <string name="notification_title">Recordatorio</string>
+    <string name="notification_title_urgent">Recordatorio importante</string>
+    <string name="notification_title_pre_alert">Aviso previo</string>
+    <string name="notification_done">Ya lo hice</string>
+    <string name="notification_snooze">Posponer 10 min</string>
+    <string name="notification_speaking">Leyendo su recordatorio…</string>
+    <string name="notification_fallback">Es hora de su recordatorio.</string>
+</resources>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permisos de tiempo real y avisos.
+         POST_NOTIFICATIONS: se pide en tiempo de ejecución en Android 13+.
+         SCHEDULE_EXACT_ALARM: acceso especial "Alarmas y recordatorios" (Android 12+).
+         No es un permiso normal: el usuario debe concederlo en Ajustes.
+         FOREGROUND_SERVICE_MEDIA_PLAYBACK: permite que el servicio de voz
+         complete la lectura con la pantalla bloqueada en Android 14+. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Pantalla completa de alarma (prototipo) y dictado por voz en la ficha:
+         RECORD_AUDIO solo se usa cuando la persona toca el micrófono. -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Visibilidad del motor de reconocimiento de voz (Android 11+). -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".MiRecordatorioApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MiRecordatorio"
+        tools:targetApi="35">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Pantalla grande de alarma del prototipo (fullScreenIntent).
+             showWhenLocked/turnScreenOn: se ve aunque el teléfono esté bloqueado.
+             excludesFromRecents: no queda como tarea reciente al cerrarla. -->
+        <activity
+            android:name=".alarm.AlarmActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.MiRecordatorio" />
+
+        <!-- Receptor de la alarma exacta y de las acciones de la notificación.
+             exported=false: solo lo activan nuestros PendingIntent. -->
+        <receiver
+            android:name=".alarm.AlarmReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- Reprograma las alarmas tras reiniciar, actualizar o cambiar la hora.
+             BOOT_COMPLETED es un broadcast protegido del sistema. -->
+        <receiver
+            android:name=".alarm.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Cuando el usuario concede "Alarmas y recordatorios", reprogramamos
+             todo lo que estaba pendiente en vez de obligarlo a guardar de nuevo. -->
+        <receiver
+            android:name=".alarm.ExactAlarmPermissionReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Servicio en primer plano que habla el recordatorio (TTS).
+             mediaPlayback porque reproduce audio; stopWithTask=false para que la
+             lectura continúe aunque el usuario cierre la app desde recientes. -->
+        <service
+            android:name=".alarm.ReminderSpeechService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"
+            android:stopWithTask="false" />
+
+    </application>
+
+</manifest>

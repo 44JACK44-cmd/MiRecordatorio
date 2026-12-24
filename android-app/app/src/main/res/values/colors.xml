@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta premium para adultos mayores (misma paleta que Compose).
+         Marfil cálido, tarjetas blancas, azul marino como acción principal,
+         dorado apagado como acento, carbón como texto y terracota para
+         urgente. El verde oscuro ya no predomina. -->
+    <color name="mi_bg">#FAF7F1</color>
+    <color name="mi_card">#FFFFFF</color>
+    <color name="mi_border">#E2DCD0</color>
+    <color name="mi_primary">#1E3A5F</color>
+    <color name="mi_on_primary">#FFFFFF</color>
+    <color name="mi_text">#1B1E24</color>
+    <color name="mi_text_secondary">#5C574E</color>
+    <color name="mi_urgent">#C24A21</color>
+    <color name="mi_gold">#9A7420</color>
+
+    <color name="ic_launcher_background">#FAF7F1</color>
+</resources>
